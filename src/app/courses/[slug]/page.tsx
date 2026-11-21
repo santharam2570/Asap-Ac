@@ -7,7 +7,54 @@ import { CtaBanner } from "@/components/home/CtaBanner";
 import { Container } from "@/components/ui/Container";
 import { Icon, type IconKey } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { siteConfig } from "@/config/site";
 import { getCategory, getCourseBySlug, getCourses, getRelatedCourses } from "@/lib/courses";
+
+/** SEO overrides for priority course landing pages only. */
+const courseSeoOverrides: Record<
+  string,
+  { title: string; description: string; keywords: string[] }
+> = {
+  "sap-sd": {
+    title: "SAP SD Training Coimbatore | Sales & Distribution Certification",
+    description:
+      "Join ASAP Academy’s SAP SD (Sales & Distribution) certification training in Coimbatore & Trichy. Master Order-to-Cash, pricing, delivery & billing on live servers with placement support.",
+    keywords: [
+      "SAP SD training Coimbatore",
+      "SAP SD certification",
+      "SAP Sales and Distribution course",
+      "SAP SD course Trichy",
+      "Order to Cash SAP training",
+      "SAP SD institute Tamil Nadu",
+    ],
+  },
+  "sap-s4hana-fundamentals": {
+    title: "SAP S/4HANA Training Coimbatore | S/4HANA Fundamentals Course",
+    description:
+      "Start your SAP career with ASAP Academy’s SAP S/4HANA Fundamentals course in Coimbatore & Trichy. Learn S/4HANA architecture, Fiori navigation, and end-to-end business processes on live systems.",
+    keywords: [
+      "SAP S/4HANA training",
+      "S/4HANA fundamentals Coimbatore",
+      "SAP S/4HANA course Trichy",
+      "SAP S/4HANA beginners course",
+      "SAP ERP training Coimbatore",
+      "S/4HANA certification training",
+    ],
+  },
+  "sap-successfactors": {
+    title: "SAP SuccessFactors Training | SAP HCM Cloud Course Trichy & Coimbatore",
+    description:
+      "Learn SAP SuccessFactors (Employee Central, Recruiting, Performance) at ASAP Academy in Trichy & Coimbatore. Cloud HR training with live instances, certified mentors, and career guidance.",
+    keywords: [
+      "SAP SuccessFactors training",
+      "SAP HCM course Trichy",
+      "SuccessFactors training Coimbatore",
+      "SAP Employee Central course",
+      "SAP cloud HR training",
+      "SuccessFactors certification India",
+    ],
+  },
+};
 
 export async function generateStaticParams() {
   const courses = await getCourses();
@@ -18,9 +65,27 @@ export async function generateMetadata({ params }: PageProps<"/courses/[slug]">)
   const { slug } = await params;
   const course = await getCourseBySlug(slug);
   if (!course) return {};
+
+  const seo = courseSeoOverrides[slug];
+  if (!seo) {
+    return {
+      title: `${course.title} Training`,
+      description: course.summary,
+    };
+  }
+
   return {
-    title: `${course.title} Training`,
-    description: course.summary,
+    title: seo.title,
+    description: seo.description,
+    keywords: seo.keywords,
+    alternates: { canonical: `/courses/${slug}` },
+    openGraph: {
+      title: seo.title,
+      description: seo.description,
+      url: `/courses/${slug}`,
+      type: "website",
+      siteName: siteConfig.name,
+    },
   };
 }
 
@@ -43,8 +108,33 @@ export default async function CourseDetailPage({ params }: PageProps<"/courses/[
     { icon: "monitor", label: "Mode", value: "Online & Classroom" },
   ];
 
+  const seo = courseSeoOverrides[slug];
+  const courseJsonLd = seo
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Course",
+        name: seo.title,
+        description: seo.description,
+        provider: {
+          "@type": "EducationalOrganization",
+          name: siteConfig.name,
+          url: siteConfig.url,
+        },
+        url: `${siteConfig.url}/courses/${slug}`,
+        educationalLevel: course.level,
+        timeRequired: `P${course.durationWeeks}W`,
+      }
+    : null;
+
   return (
     <>
+      {courseJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd).replace(/</g, "\\u003c") }}
+        />
+      )}
+
       <PageHeader
         breadcrumbs={[
           { label: "Courses", href: "/courses" },

@@ -8,9 +8,9 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { getCategories, getCourses } from "@/lib/courses";
 
 export const metadata: Metadata = {
-  title: "All SAP Courses",
+  title: "Comprehensive SAP Courses & Certification Training in Coimbatore & Trichy",
   description:
-    "Browse every SAP course at ASAP Academy: S/4HANA, FICO, MM, SD, PP, ABAP, Fiori, Basis, SuccessFactors, BTP, Integration Suite, BW/4HANA, SAC and more.",
+    "Master in-demand SAP enterprise modules—from FICO, MM, and SD to ABAP, SuccessFactors, and BTP. Taught by certified consultants with 100% live server access, hands-on project labs, and dedicated placement support at our Coimbatore and Trichy centers.",
 };
 
 export default async function CoursesPage() {

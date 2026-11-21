@@ -10,9 +10,10 @@ export const courses: Course[] = [
     level: "Beginner",
     durationWeeks: 4,
     hours: 40,
-    summary: "Start your SAP career with a solid understanding of S/4HANA, its architecture and end-to-end business processes.",
+    summary:
+      "SAP S/4HANA fundamentals training in Coimbatore & Trichy — architecture, Fiori navigation, and end-to-end business processes for beginners.",
     description:
-      "A foundation course for freshers and career-switchers. You will learn what ERP is, how SAP S/4HANA is structured, how to navigate SAP GUI and Fiori, and how core business processes flow across finance, procurement, sales and production.",
+      "A foundation SAP S/4HANA course for freshers and career-switchers at ASAP Academy (Coimbatore & Trichy). You will learn what ERP is, how SAP S/4HANA is structured, how to navigate SAP GUI and Fiori, and how core business processes flow across finance, procurement, sales and production on live systems.",
     highlights: ["Hands-on S/4HANA system access", "Fiori Launchpad navigation", "End-to-end process walkthroughs", "Career roadmap guidance"],
     modules: [
       { title: "ERP & SAP Introduction", topics: ["What is ERP", "History of SAP: R/3 to S/4HANA", "SAP product portfolio", "On-premise vs. cloud editions"] },
@@ -135,7 +136,7 @@ export const courses: Course[] = [
     summary:
       "Configure the complete Order-to-Cash (OTC) lifecycle—sales orders, pricing, delivery, and billing—on live sandbox environments.",
     description:
-      "A complete SD programme covering enterprise structure, customer master, sales document configuration, pricing procedures, shipping, billing, and integration with MM and FI.",
+      "A complete SAP SD (Sales & Distribution) certification programme covering enterprise structure, customer master, sales document configuration, pricing procedures, shipping, billing, and integration with MM and FI. Classroom and online batches available at our Coimbatore and Trichy centres.",
     highlights: ["Order-to-Cash end to end", "Pricing procedure configuration", "Copy controls & output", "Real-time scenarios"],
     modules: [
       { title: "SD Enterprise Structure", topics: ["Sales organisation", "Distribution channel & division", "Sales area", "Shipping point assignment"] },
@@ -270,7 +271,7 @@ export const courses: Course[] = [
     summary:
       "Implement Employee Central, Recruiting, and Performance management modules on cloud HR instances with certified industry mentors.",
     description:
-      "A complete SuccessFactors programme focused on Employee Central and key talent modules, including provisioning, role-based permissions, business rules and integration.",
+      "A complete SAP SuccessFactors (cloud HCM) programme focused on Employee Central and key talent modules, including provisioning, role-based permissions, business rules and integration. Ideal for HR professionals and consultants training at ASAP Academy in Trichy and Coimbatore.",
     highlights: ["Employee Central configuration", "Recruiting & Onboarding", "Performance & Goals", "RBP and business rules"],
     modules: [
       { title: "Platform Fundamentals", topics: ["SuccessFactors architecture", "Provisioning & instance setup", "Role-based permissions", "Admin centre"] },

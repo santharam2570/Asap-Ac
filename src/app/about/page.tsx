@@ -9,12 +9,47 @@ import { Container } from "@/components/ui/Container";
 import { Icon, type IconKey } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { siteConfig } from "@/config/site";
+import { branches, siteConfig } from "@/config/site";
 import { stats, whyAsap } from "@/data/content";
 
 export const metadata: Metadata = {
-  title: "About Us",
-  description: `Learn about ${siteConfig.name}: our mission, values and approach to SAP training.`,
+  title: "About ASAP Academy | SAP Training Institute Coimbatore & Trichy",
+  description:
+    "About ASAP Academy — a trusted SAP training institute in Coimbatore (Peelamedu) and Trichy (Cantonment). Learn from working consultants with live S/4HANA servers, real projects, and placement support.",
+  keywords: [
+    "ASAP SAP training institute",
+    "about ASAP Academy",
+    "SAP training institute Coimbatore",
+    "SAP training institute Trichy",
+    "SAP academy Peelamedu",
+    "SAP training Cantonment Trichy",
+    "best SAP training Tamil Nadu",
+  ],
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About ASAP Academy | SAP Training Institute Coimbatore & Trichy",
+    description:
+      "Premier SAP training institute in Coimbatore & Trichy. Live servers, real projects, and career-focused certification guidance.",
+    url: "/about",
+    type: "website",
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: siteConfig.name,
+  url: siteConfig.url,
+  description: siteConfig.description,
+  sameAs: Object.values(siteConfig.social),
+  address: branches.map((b) => ({
+    "@type": "PostalAddress",
+    streetAddress: b.addressLines.slice(0, -1).join(", "),
+    addressLocality: b.city,
+    addressRegion: "Tamil Nadu",
+    postalCode: b.addressLines.at(-1)?.match(/\d{6}/)?.[0],
+    addressCountry: "IN",
+  })),
 };
 
 const values: { icon: IconKey; title: string; description: string }[] = [
@@ -41,6 +76,11 @@ const values: { icon: IconKey; title: string; description: string }[] = [
 export default function AboutPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
+
       <PageHeader
         breadcrumbs={[{ label: "About" }]}
         title={
