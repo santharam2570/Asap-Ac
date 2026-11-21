@@ -35,36 +35,11 @@ const socials: { name: SocialName; label: string; href: string; hover: string }[
   { name: "linkedin", label: "LinkedIn", href: siteConfig.social.linkedin, hover: "hover:bg-[#0a66c2]" },
 ];
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": branches.map((b) => ({
-    "@type": "EducationalOrganization",
-    "@id": `${siteConfig.url}/#branch-${b.id}`,
-    name: `${siteConfig.name} – ${b.name}`,
-    url: siteConfig.url,
-    telephone: b.phone,
-    sameAs: Object.values(siteConfig.social),
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: b.addressLines.slice(0, -1).join(", "),
-      addressLocality: b.city,
-      addressRegion: "Tamil Nadu",
-      postalCode: b.addressLines.at(-1)?.match(/\d{6}/)?.[0],
-      addressCountry: "IN",
-    },
-  })),
-};
-
 export default async function ContactPage() {
   const courses = await getCourses();
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
-
       <PageHeader
         breadcrumbs={[{ label: "Contact" }]}
         title={

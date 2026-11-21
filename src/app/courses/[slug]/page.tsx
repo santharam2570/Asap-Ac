@@ -7,6 +7,7 @@ import { CtaBanner } from "@/components/home/CtaBanner";
 import { Container } from "@/components/ui/Container";
 import { Icon, type IconKey } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { CourseSchema } from "@/components/seo/Schema";
 import { siteConfig } from "@/config/site";
 import { getCategory, getCourseBySlug, getCourses, getRelatedCourses } from "@/lib/courses";
 
@@ -109,31 +110,10 @@ export default async function CourseDetailPage({ params }: PageProps<"/courses/[
   ];
 
   const seo = courseSeoOverrides[slug];
-  const courseJsonLd = seo
-    ? {
-        "@context": "https://schema.org",
-        "@type": "Course",
-        name: seo.title,
-        description: seo.description,
-        provider: {
-          "@type": "EducationalOrganization",
-          name: siteConfig.name,
-          url: siteConfig.url,
-        },
-        url: `${siteConfig.url}/courses/${slug}`,
-        educationalLevel: course.level,
-        timeRequired: `P${course.durationWeeks}W`,
-      }
-    : null;
 
   return (
     <>
-      {courseJsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd).replace(/</g, "\\u003c") }}
-        />
-      )}
+      <CourseSchema course={course} name={seo?.title} description={seo?.description} />
 
       <PageHeader
         breadcrumbs={[

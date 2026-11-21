@@ -52,14 +52,14 @@ export const courses: Course[] = [
   {
     slug: "sap-fico",
     code: "FIN-200",
-    tag: "Coimbatore & Trichy Offline / Online Batches",
+    tag: "Coimbatore & Trichy Batches",
     title: "SAP FICO (Finance & Controlling) Course",
     category: "finance",
     level: "Intermediate",
     durationWeeks: 10,
     hours: 90,
     summary:
-      "Master financial accounting, General Ledger, AP/AR, and S/4HANA Finance with live hands-on server practice. Most popular program for commerce and finance graduates.",
+      "Master end-to-end General Ledger configuration, AP/AR, and product costing on live SAP systems. Flagship FICO training for commerce and finance graduates in Coimbatore & Trichy.",
     description:
       "Our flagship finance programme. Learn to configure and operate SAP Financial Accounting (GL, AP, AR, Asset Accounting) and Controlling (Cost Centre, Profit Centre, Internal Orders, Product Costing, CO-PA) with real business scenarios.",
     highlights: ["Complete FI & CO configuration", "Real-time end-to-end project", "Integration with MM & SD", "Interview & certification prep"],
@@ -102,14 +102,14 @@ export const courses: Course[] = [
   {
     slug: "sap-mm",
     code: "LOG-210",
-    tag: "Logistics & Procurement",
+    tag: "Logistics & Procurement Workflows",
     title: "SAP MM (Materials Management) Training",
     category: "logistics",
     level: "Intermediate",
     durationWeeks: 8,
     hours: 75,
     summary:
-      "Master end-to-end procurement, inventory management, and invoice verification on live SAP S/4HANA systems with real-time enterprise scenarios.",
+      "Configure end-to-end procurement and inventory workflows—purchase orders, goods movements, and invoice verification—on live SAP S/4HANA systems.",
     description:
       "Learn the complete Procure-to-Pay cycle in SAP. Covers organisational structure, material and vendor master data, purchasing, inventory management, valuation, invoice verification and MRP.",
     highlights: ["Complete Procure-to-Pay cycle", "Release strategy configuration", "Inventory & valuation", "Integration with FI"],
@@ -127,14 +127,14 @@ export const courses: Course[] = [
   {
     slug: "sap-sd",
     code: "LOG-220",
-    tag: "Order-to-Cash",
+    tag: "Logistics & Sales Workflows",
     title: "SAP SD (Sales & Distribution) Certification Training",
     category: "logistics",
     level: "Intermediate",
     durationWeeks: 8,
     hours: 75,
     summary:
-      "Configure the complete Order-to-Cash (OTC) lifecycle—sales orders, pricing, delivery, and billing—on live sandbox environments.",
+      "Configure logistics and Order-to-Cash workflows—sales orders, pricing, delivery, and billing—on live sandbox environments.",
     description:
       "A complete SAP SD (Sales & Distribution) certification programme covering enterprise structure, customer master, sales document configuration, pricing procedures, shipping, billing, and integration with MM and FI. Classroom and online batches available at our Coimbatore and Trichy centres.",
     highlights: ["Order-to-Cash end to end", "Pricing procedure configuration", "Copy controls & output", "Real-time scenarios"],
@@ -289,14 +289,14 @@ export const courses: Course[] = [
   {
     slug: "sap-abap",
     code: "TEC-200",
-    tag: "Technical Development",
+    tag: "Tamil Nadu Enterprise Careers",
     title: "SAP ABAP & RAP Programming Course",
     category: "technical",
     level: "Beginner",
     durationWeeks: 10,
     hours: 90,
     summary:
-      "Learn SAP core programming, CDS views, RAP model, and enhancements for S/4HANA development. Tailored for engineering and IT graduates in Tamil Nadu.",
+      "Build a technical SAP career with ABAP, CDS views, RAP, and enhancements for S/4HANA—geared toward growth across Tamil Nadu enterprise networks.",
     description:
       "A complete ABAP developer programme. Start from data dictionary and basic syntax, move to reports, module pool, Smart Forms/Adobe Forms, BAPIs, BDC, enhancements and object-oriented ABAP.",
     highlights: ["From basics to object-oriented ABAP", "Reports, ALV & forms", "Enhancements & BAdIs", "Real development assignments"],

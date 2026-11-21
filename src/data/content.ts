@@ -12,12 +12,14 @@ export const features: { icon: IconKey; title: string; description: string }[] =
   {
     icon: "award",
     title: "Certified SAP Trainers",
-    description: "Learn from working consultants with 10–15+ years of real implementation experience.",
+    description:
+      "Learn from working implementation consultants with 10–15+ years of real project experience across Coimbatore and Trichy corporate networks.",
   },
   {
     icon: "monitor",
     title: "Live S/4HANA Access",
-    description: "Practice every configuration on a real SAP server with 24×7 access during your course.",
+    description:
+      "Practice every configuration on a real enterprise SAP server with 24×7 sandbox access during your course duration.",
   },
   {
     icon: "project",
@@ -27,7 +29,8 @@ export const features: { icon: IconKey; title: string; description: string }[] =
   {
     icon: "briefcase",
     title: "Placement Support",
-    description: "Resume building, mock interviews and referrals to our hiring partner network.",
+    description:
+      "Resume building, mock technical interviews, and direct interview referrals to our hiring partner network in Tamil Nadu.",
   },
   {
     icon: "calendar",
@@ -42,8 +45,18 @@ export const features: { icon: IconKey; title: string; description: string }[] =
 ];
 
 export const journey = [
-  { step: "01", title: "Free Counselling", description: "Talk to an SAP mentor and pick the right module for your background and goals." },
-  { step: "02", title: "Live Training", description: "Attend instructor-led sessions with hands-on practice on a live SAP system." },
+  {
+    step: "01",
+    title: "Free Counselling",
+    description:
+      "Visit our Coimbatore (Peelamedu) or Trichy (Cantonment) branch or speak with an SAP mentor to pick the right module.",
+  },
+  {
+    step: "02",
+    title: "Live Training",
+    description:
+      "Attend instructor-led offline or online sessions with hands-on practice on a live SAP server.",
+  },
   { step: "03", title: "Project & Certification", description: "Complete a real-time project and prepare for SAP global certification." },
   { step: "04", title: "Get Placed", description: "Mock interviews, resume polish and referrals to land your SAP role." },
 ];

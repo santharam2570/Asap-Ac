@@ -8,6 +8,8 @@ import { LatestPosts } from "@/components/home/LatestPosts";
 import { ModuleMarquee } from "@/components/home/ModuleMarquee";
 import { Testimonials } from "@/components/home/Testimonials";
 import { WhyUs } from "@/components/home/WhyUs";
+import { FaqSchema } from "@/components/seo/Schema";
+import { faqs } from "@/data/content";
 import { getLatestPosts } from "@/lib/blog";
 import { countCoursesByCategory, getCategories, getCourses, getFeaturedCourses } from "@/lib/courses";
 
@@ -21,6 +23,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <FaqSchema items={faqs} />
       <Hero />
       <ModuleMarquee />
       <CategoryGrid categories={categories} counts={countCoursesByCategory(courses)} />

@@ -34,7 +34,7 @@ export const branches: Branch[] = [
     city: "Coimbatore",
     addressLines: [
       "Door No 385/A6, Jayem Arcade, Kamarajar Rd",
-      "Opp. RHR Hotel, Peelamedu, Lakshmi Ammal Layout, Lakshmipuram",
+      "opposite RHR Hotel, Peelamedu, Lakshmi Ammal Layout, Lakshmipuram",
       "Coimbatore, Tamil Nadu 641004",
     ],
     phone: "+91 83002 80860",

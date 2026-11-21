@@ -9,7 +9,6 @@ import { Container } from "@/components/ui/Container";
 import { Icon, type IconKey } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { branches, siteConfig } from "@/config/site";
 import { stats, whyAsap } from "@/data/content";
 
 export const metadata: Metadata = {
@@ -33,23 +32,6 @@ export const metadata: Metadata = {
     url: "/about",
     type: "website",
   },
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
-  name: siteConfig.name,
-  url: siteConfig.url,
-  description: siteConfig.description,
-  sameAs: Object.values(siteConfig.social),
-  address: branches.map((b) => ({
-    "@type": "PostalAddress",
-    streetAddress: b.addressLines.slice(0, -1).join(", "),
-    addressLocality: b.city,
-    addressRegion: "Tamil Nadu",
-    postalCode: b.addressLines.at(-1)?.match(/\d{6}/)?.[0],
-    addressCountry: "IN",
-  })),
 };
 
 const values: { icon: IconKey; title: string; description: string }[] = [
@@ -76,11 +58,6 @@ const values: { icon: IconKey; title: string; description: string }[] = [
 export default function AboutPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
-
       <PageHeader
         breadcrumbs={[{ label: "About" }]}
         title={

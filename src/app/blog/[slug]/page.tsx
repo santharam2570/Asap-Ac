@@ -9,6 +9,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { JsonLd } from "@/components/seo/Schema";
 import { formatPostDate, getPostBySlug, getPosts } from "@/lib/blog";
 import { getCourseBySlug } from "@/lib/courses";
 import type { BlogPost, BlogSection } from "@/types/blog";
@@ -142,12 +143,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
 
   return (
     <>
-      {post.faqs && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(post.faqs)).replace(/</g, "\\u003c") }}
-        />
-      )}
+      {post.faqs && <JsonLd data={faqJsonLd(post.faqs)} />}
 
       <PageHeader
         breadcrumbs={[{ label: "Blog", href: "/blog" }, { label: post.category }]}

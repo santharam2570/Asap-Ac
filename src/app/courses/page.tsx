@@ -7,10 +7,12 @@ import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { getCategories, getCourses } from "@/lib/courses";
 
+const heroDescription =
+  "Looking for the best SAP training institute in Coimbatore and Trichy? Master every major SAP module—from FICO, MM, and SD to ABAP, S/4HANA, and SuccessFactors. Taught by certified implementation consultants on 100% live server access, with real-time project labs and dedicated placement support at ASAP Academy.";
+
 export const metadata: Metadata = {
   title: "Comprehensive SAP Courses & Certification Training in Coimbatore & Trichy",
-  description:
-    "Master in-demand SAP enterprise modules—from FICO, MM, and SD to ABAP, SuccessFactors, and BTP. Taught by certified consultants with 100% live server access, hands-on project labs, and dedicated placement support at our Coimbatore and Trichy centers.",
+  description: heroDescription,
 };
 
 export default async function CoursesPage() {
@@ -26,7 +28,7 @@ export default async function CoursesPage() {
             Coimbatore &amp; Trichy
           </>
         }
-        description="Master in-demand SAP enterprise modules—from FICO, MM, and SD to ABAP, SuccessFactors, and BTP. Taught by certified consultants with 100% live server access, hands-on project labs, and dedicated placement support at our Coimbatore and Trichy centers."
+        description={heroDescription}
       />
 
       <section className="py-14 sm:py-20">

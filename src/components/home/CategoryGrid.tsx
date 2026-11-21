@@ -66,7 +66,7 @@ export function CategoryGrid({ categories, counts }: CategoryGridProps) {
                     </p>
                     {featured && (
                       <p className="mt-6 hidden w-fit rounded-full border border-brand-500/40 bg-brand-600/20 px-3 py-1 text-xs font-semibold text-brand-200 lg:block">
-                        Recommended starting point
+                        Ideal starting point
                       </p>
                     )}
                     <div className="flex-1" />

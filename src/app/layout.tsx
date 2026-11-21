@@ -4,6 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
+import { OrganizationSchema } from "@/components/seo/Schema";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${inter.variable} ${montserrat.variable} ${playfair.variable}`}>
       {/* Browser extensions (e.g. ColorZilla) inject attributes on <body>. */}
       <body className="flex min-h-screen flex-col" suppressHydrationWarning>
+        <OrganizationSchema />
         <ScrollProgress />
         <Navbar />
         <main className="flex-1">{children}</main>
