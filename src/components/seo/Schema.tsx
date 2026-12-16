@@ -1,5 +1,5 @@
 import mark from "@/assets/brand/logo-mark.png";
-import { branches, siteConfig } from "@/config/site";
+import { branches, siteConfig, type Branch } from "@/config/site";
 import type { Course } from "@/types/course";
 
 const siteUrl = siteConfig.url.replace(/\/$/, "");
@@ -101,15 +101,25 @@ export function organizationGraph() {
   };
 }
 
-export function courseSchema(course: Course, overrides?: { name?: string; description?: string }) {
+export function courseSchema(
+  course: Course,
+  overrides?: {
+    name?: string;
+    description?: string;
+    path?: string;
+    location?: Branch;
+  },
+) {
   const trainingName = `${course.title.replace(/\s+(course|training)$/i, "").trim()} Training`;
+  const path = overrides?.path ?? `/courses/${course.slug}`;
+  const branch = overrides?.location;
 
   return {
     "@context": "https://schema.org",
     "@type": "Course",
     name: overrides?.name ?? trainingName,
     description: overrides?.description ?? course.description,
-    url: `${siteUrl}/courses/${course.slug}`,
+    url: `${siteUrl}${path}`,
     provider: {
       "@type": "EducationalOrganization",
       name: siteConfig.name,
@@ -118,10 +128,22 @@ export function courseSchema(course: Course, overrides?: { name?: string; descri
     hasCourseInstance: {
       "@type": "CourseInstance",
       courseMode: ["Blended", "Online", "Onsite"],
-      location: {
-        "@type": "Place",
-        name: "ASAP Academy Coimbatore & Trichy Branches",
-      },
+      location: branch
+        ? {
+            "@type": "Place",
+            name: `ASAP Academy ${branch.name} Branch`,
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: branch.addressLines.join(", "),
+              addressLocality: branch.city,
+              addressRegion: "Tamil Nadu",
+              addressCountry: "IN",
+            },
+          }
+        : {
+            "@type": "Place",
+            name: "ASAP Academy Coimbatore & Trichy Branches",
+          },
     },
   };
 }
@@ -159,12 +181,16 @@ export function CourseSchema({
   course,
   name,
   description,
+  path,
+  location,
 }: {
   course: Course;
   name?: string;
   description?: string;
+  path?: string;
+  location?: Branch;
 }) {
-  return <JsonLd data={courseSchema(course, { name, description })} />;
+  return <JsonLd data={courseSchema(course, { name, description, path, location })} />;
 }
 
 export function FaqSchema({ items }: { items: { q: string; a: string }[] }) {
