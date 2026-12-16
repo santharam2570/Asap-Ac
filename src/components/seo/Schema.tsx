@@ -1,5 +1,6 @@
 import mark from "@/assets/brand/logo-mark.png";
 import { branches, siteConfig, type Branch } from "@/config/site";
+import { type SelectedBranchId } from "@/lib/branch";
 import type { Course } from "@/types/course";
 
 const siteUrl = siteConfig.url.replace(/\/$/, "");
@@ -38,66 +39,77 @@ function openingHours(closes: string) {
   };
 }
 
-const coimbatore = branches.find((b) => b.id === "coimbatore");
-const trichy = branches.find((b) => b.id === "trichy");
+const branchGeo: Record<string, { lat: number; lng: number; closes: string; street: string; postal: string }> = {
+  coimbatore: {
+    lat: 11.0254,
+    lng: 77.0042,
+    closes: "19:30",
+    street: "Door No 385/A6, Jayem Arcade, Kamarajar Rd, Opp. RHR Hotel, Peelamedu",
+    postal: "641004",
+  },
+  trichy: {
+    lat: 10.7905,
+    lng: 78.7047,
+    closes: "20:00",
+    street: "New Street, 6/75E, Williams Rd, Othakadai, Cantonment",
+    postal: "620001",
+  },
+};
 
-/** EducationalOrganization + both branch LocalBusiness entries. */
-export function organizationGraph() {
+function localBusinessNode(branch: Branch) {
+  const geo = branchGeo[branch.id];
+  return {
+    "@type": "LocalBusiness",
+    name: `ASAP Academy - ${branch.name} Branch`,
+    image: `${siteUrl}/icon.png`,
+    "@id": `${siteUrl}/#${branch.id}`,
+    url: `${siteUrl}/`,
+    telephone: schemaPhone(branch.phone),
+    address: postalAddress(geo?.street ?? branch.addressLines.join(", "), branch.city, geo?.postal ?? ""),
+    geo: geo
+      ? {
+          "@type": "GeoCoordinates",
+          latitude: geo.lat,
+          longitude: geo.lng,
+        }
+      : undefined,
+    openingHoursSpecification: openingHours(geo?.closes ?? "20:00"),
+  };
+}
+
+/** EducationalOrganization + LocalBusiness for the selected branch only (or org-only in common mode). */
+export function organizationGraph(branchId: SelectedBranchId = null) {
+  const orgAddress =
+    branchId === "trichy"
+      ? postalAddress("New Street, 6/75E, Williams Rd, Othakadai, Cantonment", "Tiruchirappalli", "620001")
+      : branchId === "coimbatore"
+        ? postalAddress("Door No 385/A6, Jayem Arcade, Kamarajar Rd, Peelamedu", "Coimbatore", "641004")
+        : {
+            "@type": "PostalAddress",
+            addressRegion: "Tamil Nadu",
+            addressCountry: "IN",
+          };
+
+  const graph: object[] = [
+    {
+      "@type": "EducationalOrganization",
+      "@id": `${siteUrl}/#organization`,
+      name: siteConfig.name,
+      url: `${siteUrl}/`,
+      logo: absoluteUrl(mark.src),
+      sameAs: Object.values(siteConfig.social),
+      address: orgAddress,
+    },
+  ];
+
+  if (branchId) {
+    const branch = branches.find((b) => b.id === branchId);
+    if (branch) graph.push(localBusinessNode(branch));
+  }
+
   return {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "EducationalOrganization",
-        "@id": `${siteUrl}/#organization`,
-        name: siteConfig.name,
-        url: `${siteUrl}/`,
-        logo: absoluteUrl(mark.src),
-        sameAs: Object.values(siteConfig.social),
-        address: postalAddress(
-          "Door No 385/A6, Jayem Arcade, Kamarajar Rd, Peelamedu",
-          "Coimbatore",
-          "641004",
-        ),
-      },
-      {
-        "@type": "LocalBusiness",
-        name: "ASAP Academy - Coimbatore Branch",
-        image: `${siteUrl}/icon.png`,
-        "@id": `${siteUrl}/#coimbatore`,
-        url: `${siteUrl}/`,
-        telephone: schemaPhone(coimbatore?.phone ?? "+91 83002 80860"),
-        address: postalAddress(
-          "Door No 385/A6, Jayem Arcade, Kamarajar Rd, Opp. RHR Hotel, Peelamedu",
-          "Coimbatore",
-          "641004",
-        ),
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: 11.0254,
-          longitude: 77.0042,
-        },
-        openingHoursSpecification: openingHours("19:30"),
-      },
-      {
-        "@type": "LocalBusiness",
-        name: "ASAP Academy - Trichy Branch",
-        image: `${siteUrl}/icon.png`,
-        "@id": `${siteUrl}/#trichy`,
-        url: `${siteUrl}/`,
-        telephone: schemaPhone(trichy?.phone ?? "+91 99527 73417"),
-        address: postalAddress(
-          "New Street, 6/75E, Williams Rd, Othakadai, Cantonment",
-          "Tiruchirappalli",
-          "620001",
-        ),
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: 10.7905,
-          longitude: 78.7047,
-        },
-        openingHoursSpecification: openingHours("20:00"),
-      },
-    ],
+    "@graph": graph,
   };
 }
 
@@ -142,7 +154,7 @@ export function courseSchema(
           }
         : {
             "@type": "Place",
-            name: "ASAP Academy Coimbatore & Trichy Branches",
+            name: "ASAP Academy",
           },
     },
   };
@@ -172,9 +184,9 @@ export function JsonLd({ data }: { data: object }) {
   );
 }
 
-/** Sitewide organization and branch schema. Rendered from the root layout. */
-export function OrganizationSchema() {
-  return <JsonLd data={organizationGraph()} />;
+/** Sitewide organization schema. Branch LocalBusiness only when a branch is selected. */
+export function OrganizationSchema({ branchId = null }: { branchId?: SelectedBranchId }) {
+  return <JsonLd data={organizationGraph(branchId)} />;
 }
 
 export function CourseSchema({

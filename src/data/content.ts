@@ -1,4 +1,5 @@
 import type { IconKey } from "@/components/ui/Icon";
+import { areaPhrase, locationPhrase, type SelectedBranchId } from "@/lib/branch";
 
 // TODO(client): replace sample stats and testimonials with real figures.
 export const stats = [
@@ -8,12 +9,12 @@ export const stats = [
   { value: "15+", label: "Years of trainer experience" },
 ];
 
-export const features: { icon: IconKey; title: string; description: string }[] = [
+const featuresBase: { icon: IconKey; title: string; description: string }[] = [
   {
     icon: "award",
     title: "Certified SAP Trainers",
     description:
-      "Learn from working implementation consultants with 10–15+ years of real project experience across Coimbatore and Trichy corporate networks.",
+      "Learn from working implementation consultants with 10–15+ years of real project experience across Tamil Nadu corporate networks.",
   },
   {
     icon: "monitor",
@@ -44,49 +45,80 @@ export const features: { icon: IconKey; title: string; description: string }[] =
   },
 ];
 
-export const journey = [
-  {
-    step: "01",
-    title: "Free Counselling",
-    description:
-      "Visit our Coimbatore (Peelamedu) or Trichy (Cantonment) branch or speak with an SAP mentor to pick the right module.",
-  },
-  {
-    step: "02",
-    title: "Live Training",
-    description:
-      "Attend instructor-led offline or online sessions with hands-on practice on a live SAP server.",
-  },
-  { step: "03", title: "Project & Certification", description: "Complete a real-time project and prepare for SAP global certification." },
-  { step: "04", title: "Get Placed", description: "Mock interviews, resume polish and referrals to land your SAP role." },
-];
+export function getFeatures(branchId: SelectedBranchId = null) {
+  const place = locationPhrase(branchId);
+  return featuresBase.map((f) =>
+    f.icon === "award"
+      ? {
+          ...f,
+          description: branchId
+            ? `Learn from working implementation consultants with 10–15+ years of real project experience across ${place} corporate networks.`
+            : f.description,
+        }
+      : f,
+  );
+}
 
-export const whyAsap = [
-  {
-    step: "01",
-    title: "10-15+ Years Experienced SAP Consultants",
-    description:
-      "Learn directly from working implementation leads who bring real corporate project scenarios into classroom and online sessions in Coimbatore and Trichy.",
-  },
-  {
-    step: "02",
-    title: "24/7 Live S/4HANA Sandbox Access",
-    description:
-      "Practice every financial configuration, procurement workflow, and custom ABAP program on a live enterprise SAP server.",
-  },
-  {
-    step: "03",
-    title: "Real-Time Implementation Projects",
-    description: "Work on realistic end-to-end projects that mirror actual MNC client deployments.",
-  },
-  {
-    step: "04",
-    title: "End-to-End Placement Assistance",
-    description:
-      "Resume polish, mock technical interviews, and direct referrals to top hiring partners across Tamil Nadu and IT hubs.",
-  },
-];
+/** @deprecated Prefer getFeatures(branchId) for branch-aware copy. */
+export const features = getFeatures(null);
 
+export function getJourney(branchId: SelectedBranchId = null) {
+  return [
+    {
+      step: "01",
+      title: "Free Counselling",
+      description: `Visit ${areaPhrase(branchId)} or speak with an SAP mentor to pick the right module.`,
+    },
+    {
+      step: "02",
+      title: "Live Training",
+      description:
+        "Attend instructor-led offline or online sessions with hands-on practice on a live SAP server.",
+    },
+    {
+      step: "03",
+      title: "Project & Certification",
+      description: "Complete a real-time project and prepare for SAP global certification.",
+    },
+    { step: "04", title: "Get Placed", description: "Mock interviews, resume polish and referrals to land your SAP role." },
+  ];
+}
+
+/** @deprecated Prefer getJourney(branchId). */
+export const journey = getJourney(null);
+
+export function getWhyAsap(branchId: SelectedBranchId = null) {
+  const place = locationPhrase(branchId);
+  return [
+    {
+      step: "01",
+      title: "10-15+ Years Experienced SAP Consultants",
+      description: branchId
+        ? `Learn directly from working implementation leads who bring real corporate project scenarios into classroom and online sessions in ${place}.`
+        : "Learn directly from working implementation leads who bring real corporate project scenarios into classroom and online sessions.",
+    },
+    {
+      step: "02",
+      title: "24/7 Live S/4HANA Sandbox Access",
+      description:
+        "Practice every financial configuration, procurement workflow, and custom ABAP program on a live enterprise SAP server.",
+    },
+    {
+      step: "03",
+      title: "Real-Time Implementation Projects",
+      description: "Work on realistic end-to-end projects that mirror actual MNC client deployments.",
+    },
+    {
+      step: "04",
+      title: "End-to-End Placement Assistance",
+      description:
+        "Resume polish, mock technical interviews, and direct referrals to top hiring partners across Tamil Nadu and IT hubs.",
+    },
+  ];
+}
+
+/** @deprecated Prefer getWhyAsap(branchId). */
+export const whyAsap = getWhyAsap(null);
 export const testimonials = [
   {
     name: "Priya Ramesh",

@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { CourseCard } from "@/components/courses/CourseCard";
+import { CourseCityLandings } from "@/components/courses/CourseCityLandings";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { Reveal } from "@/components/motion/Reveal";
 import { CtaBanner } from "@/components/home/CtaBanner";
@@ -10,11 +10,6 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import type { Branch } from "@/config/site";
 import type { CourseCitySeo } from "@/data/course-city-seo";
 import type { Category, Course } from "@/types/course";
-
-const cityDisplayName: Record<string, string> = {
-  coimbatore: "Coimbatore",
-  trichy: "Trichy",
-};
 
 export interface CourseDetailViewProps {
   course: Course;
@@ -97,38 +92,11 @@ export function CourseDetailView({
           ))}
         </div>
         {cityLandings.length > 0 && (
-          <div className="mt-6 flex flex-wrap items-center gap-2 text-sm">
-            <span className="text-ink-400">Available in</span>
-            {cityLandings.map((landing) => {
-              const label = cityDisplayName[landing.city] ?? landing.city;
-              const href = `/courses/${landing.slug}/${landing.city}`;
-              const isActive = activeCity === landing.city;
-              return isActive ? (
-                <span
-                  key={landing.city}
-                  className="rounded-full border border-brand-400/40 bg-brand-600/20 px-3 py-1 font-semibold text-brand-200"
-                >
-                  {label}
-                </span>
-              ) : (
-                <Link
-                  key={landing.city}
-                  href={href}
-                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1 font-semibold text-ink-100 transition-colors hover:border-brand-400/50 hover:bg-brand-600/20 hover:text-white"
-                >
-                  {label}
-                </Link>
-              );
-            })}
-            {activeCity && (
-              <Link
-                href={`/courses/${course.slug}`}
-                className="rounded-full border border-white/15 bg-white/5 px-3 py-1 font-semibold text-ink-100 transition-colors hover:border-brand-400/50 hover:bg-brand-600/20 hover:text-white"
-              >
-                All locations
-              </Link>
-            )}
-          </div>
+          <CourseCityLandings
+            courseSlug={course.slug}
+            cityLandings={cityLandings}
+            activeCity={activeCity}
+          />
         )}
       </PageHeader>
 

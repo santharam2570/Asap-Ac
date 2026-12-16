@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { CourseBranchLink } from "@/components/branch/CourseBranchLink";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
@@ -34,7 +34,7 @@ export function CategoryGrid({ categories, counts }: CategoryGridProps) {
                 delay={i * 90}
                 className={featured ? "sm:col-span-2 lg:col-span-1 lg:row-span-2" : ""}
               >
-                <Link
+                <CourseBranchLink
                   href={`/courses?category=${cat.id}`}
                   className={`group relative block h-full overflow-hidden rounded-3xl border p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl ${
                     featured
@@ -79,7 +79,7 @@ export function CategoryGrid({ categories, counts }: CategoryGridProps) {
                       <Icon name="arrowRight" className="size-4 transition-transform duration-300 group-hover:translate-x-1.5" />
                     </p>
                   </div>
-                </Link>
+                </CourseBranchLink>
               </Reveal>
             );
           })}

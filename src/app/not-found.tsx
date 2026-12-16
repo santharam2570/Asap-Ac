@@ -1,3 +1,4 @@
+import { CourseButtonLink } from "@/components/branch/CourseBranchLink";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 
@@ -13,9 +14,9 @@ export default function NotFound() {
         </p>
         <div className="mt-8 flex justify-center gap-3">
           <ButtonLink href="/">Go home</ButtonLink>
-          <ButtonLink href="/courses" variant="outline">
+          <CourseButtonLink href="/courses" variant="outline">
             Browse courses
-          </ButtonLink>
+          </CourseButtonLink>
         </div>
       </Container>
     </section>

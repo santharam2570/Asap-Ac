@@ -123,17 +123,17 @@ export const posts: BlogPost[] = [
       },
       {
         q: "Where are ASAP Academy training centers located?",
-        a: "We have training centers in Coimbatore and Trichy:",
+        a: "Select your preferred branch (Trichy or Coimbatore) in the website header to see that centre’s address, phone and map, or visit our Contact page.",
         bullets: [
-          "Coimbatore Branch: Door No 385/A6, Jayem Arcade, Kamarajar Rd, Peelamedu (Opp. RHR Hotel), Coimbatore - 641004 (Phone: +91 83002 80860).",
-          "Trichy Branch: New Street, 6/75E, Williams Rd, Othakadai, Cantonment, Tiruchirappalli - 620001 (Phone: +91 99527 73417).",
+          "Use the Branch switcher in the top bar to load local contact details.",
+          "Or open the Contact page to enquire by email and book a free demo.",
         ],
       },
     ],
     outro: {
       heading: "Ready to launch your corporate SAP career?",
       paragraphs: [
-        "Visit ASAP Academy in Coimbatore or Trichy, or Book a Free Demo Session today to speak directly with an active SAP consultant!",
+        "Visit ASAP Academy or Book a Free Demo Session today to speak directly with an active SAP consultant! Select your branch in the header for local contact details.",
       ],
     },
   },

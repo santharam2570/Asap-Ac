@@ -1,10 +1,15 @@
-import { siteConfig } from "@/config/site";
+"use client";
+
+import { useBranch } from "@/components/branch/BranchProvider";
 import { Icon } from "@/components/ui/Icon";
 
 export function WhatsAppButton() {
+  const { contact } = useBranch();
+  if (!contact.whatsappHref) return null;
+
   return (
     <a
-      href={siteConfig.contact.whatsappHref}
+      href={contact.whatsappHref}
       target="_blank"
       rel="noreferrer"
       aria-label="Chat with us on WhatsApp"

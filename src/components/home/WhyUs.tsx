@@ -1,11 +1,17 @@
+"use client";
+
+import { useBranch } from "@/components/branch/BranchProvider";
 import { CountUp } from "@/components/motion/CountUp";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { features, stats } from "@/data/content";
+import { getFeatures, stats } from "@/data/content";
 
 export function WhyUs() {
+  const { branchId } = useBranch();
+  const features = getFeatures(branchId);
+
   return (
     <section className="relative overflow-hidden bg-ink-950 py-20 sm:py-28">
       <div className="bg-grid-dark absolute inset-0" aria-hidden />

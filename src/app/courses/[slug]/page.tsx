@@ -5,51 +5,45 @@ import { siteConfig } from "@/config/site";
 import { getCourseCitySeoList } from "@/data/course-city-seo";
 import { getCategory, getCourseBySlug, getCourses, getRelatedCourses } from "@/lib/courses";
 
-/** SEO overrides for priority course landing pages only. */
-const courseSeoOverrides: Record<
-  string,
-  { title: string; description: string; keywords: string[] }
-> = {
-  "sap-sd": {
-    title: "SAP SD Training Coimbatore | Sales & Distribution Certification",
-    description:
-      "Join ASAP Academy’s SAP SD (Sales & Distribution) certification training in Coimbatore & Trichy. Master Order-to-Cash, pricing, delivery & billing on live servers with placement support.",
-    keywords: [
-      "SAP SD training Coimbatore",
-      "SAP SD certification",
-      "SAP Sales and Distribution course",
-      "SAP SD course Trichy",
-      "Order to Cash SAP training",
-      "SAP SD institute Tamil Nadu",
-    ],
-  },
-  "sap-s4hana-fundamentals": {
-    title: "SAP S/4HANA Training Coimbatore | S/4HANA Fundamentals Course",
-    description:
-      "Start your SAP career with ASAP Academy’s SAP S/4HANA Fundamentals course in Coimbatore & Trichy. Learn S/4HANA architecture, Fiori navigation, and end-to-end business processes on live systems.",
-    keywords: [
-      "SAP S/4HANA training",
-      "S/4HANA fundamentals Coimbatore",
-      "SAP S/4HANA course Trichy",
-      "SAP S/4HANA beginners course",
-      "SAP ERP training Coimbatore",
-      "S/4HANA certification training",
-    ],
-  },
-  "sap-successfactors": {
-    title: "SAP SuccessFactors Training | SAP HCM Cloud Course Trichy & Coimbatore",
-    description:
-      "Learn SAP SuccessFactors (Employee Central, Recruiting, Performance) at ASAP Academy in Trichy & Coimbatore. Cloud HR training with live instances, certified mentors, and career guidance.",
-    keywords: [
-      "SAP SuccessFactors training",
-      "SAP HCM course Trichy",
-      "SuccessFactors training Coimbatore",
-      "SAP Employee Central course",
-      "SAP cloud HR training",
-      "SuccessFactors certification India",
-    ],
-  },
-};
+function courseSeoFor(slug: string) {
+  const bySlug: Record<string, { title: string; description: string; keywords: string[] }> = {
+    "sap-sd": {
+      title: "SAP SD Training | Sales & Distribution Certification",
+      description:
+        "Join ASAP Academy’s SAP SD (Sales & Distribution) certification training. Master Order-to-Cash, pricing, delivery & billing on live servers with placement support.",
+      keywords: [
+        "SAP SD training",
+        "SAP SD certification",
+        "SAP Sales and Distribution course",
+        "Order to Cash SAP training",
+      ],
+    },
+    "sap-s4hana-fundamentals": {
+      title: "SAP S/4HANA Training | S/4HANA Fundamentals Course",
+      description:
+        "Start your SAP career with ASAP Academy’s SAP S/4HANA Fundamentals course. Learn S/4HANA architecture, Fiori navigation, and end-to-end business processes on live systems.",
+      keywords: [
+        "SAP S/4HANA training",
+        "S/4HANA fundamentals",
+        "SAP S/4HANA beginners course",
+        "S/4HANA certification training",
+      ],
+    },
+    "sap-successfactors": {
+      title: "SAP SuccessFactors Training | SAP HCM Cloud Course",
+      description:
+        "Learn SAP SuccessFactors (Employee Central, Recruiting, Performance) at ASAP Academy. Cloud HR training with live instances, certified mentors, and career guidance.",
+      keywords: [
+        "SAP SuccessFactors training",
+        "SAP HCM course",
+        "SAP Employee Central course",
+        "SAP cloud HR training",
+      ],
+    },
+  };
+
+  return bySlug[slug] ?? null;
+}
 
 export async function generateStaticParams() {
   const courses = await getCourses();
@@ -61,7 +55,7 @@ export async function generateMetadata({ params }: PageProps<"/courses/[slug]">)
   const course = await getCourseBySlug(slug);
   if (!course) return {};
 
-  const seo = courseSeoOverrides[slug];
+  const seo = courseSeoFor(slug);
   if (!seo) {
     return {
       title: `${course.title} Training`,
@@ -95,7 +89,7 @@ export default async function CourseDetailPage({ params }: PageProps<"/courses/[
     getCourses(),
   ]);
 
-  const seo = courseSeoOverrides[slug];
+  const seo = courseSeoFor(slug);
 
   return (
     <CourseDetailView

@@ -1,8 +1,10 @@
+"use client";
+
+import { useBranch } from "@/components/branch/BranchProvider";
 import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
-import { siteConfig } from "@/config/site";
 
 interface CtaBannerProps {
   title?: string;
@@ -13,6 +15,8 @@ export function CtaBanner({
   title = "Ready to start your SAP career?",
   description = "Book a free demo class and talk to our SAP mentors about the right course for you.",
 }: CtaBannerProps) {
+  const { contact } = useBranch();
+
   return (
     <section className="pb-20 sm:pb-28">
       <Container>
@@ -36,12 +40,14 @@ export function CtaBanner({
                   Book a Free Demo
                   <Icon name="arrowRight" className="size-5 transition-transform group-hover/btn:translate-x-1" />
                 </ButtonLink>
-                <a
-                  href={siteConfig.contact.phoneHref}
-                  className="group inline-flex h-13 items-center justify-center gap-2 rounded-full border border-white/30 px-8 font-semibold text-white transition-colors hover:bg-white/10"
-                >
-                  <Icon name="phone" className="size-5 group-hover:animate-wiggle" /> {siteConfig.contact.phone}
-                </a>
+                {contact.phoneHref && contact.phone && (
+                  <a
+                    href={contact.phoneHref}
+                    className="group inline-flex h-13 items-center justify-center gap-2 rounded-full border border-white/30 px-8 font-semibold text-white transition-colors hover:bg-white/10"
+                  >
+                    <Icon name="phone" className="size-5 group-hover:animate-wiggle" /> {contact.phone}
+                  </a>
+                )}
               </div>
             </div>
           </div>

@@ -5,7 +5,7 @@ export const categories: Category[] = [
     id: "s4hana",
     name: "SAP S/4HANA Courses",
     description:
-      "The intelligent ERP core: fundamentals, navigation, and migration. Ideal starting point for freshers in Coimbatore and Trichy.",
+      "The intelligent ERP core: fundamentals, navigation, and migration. Ideal starting point for freshers.",
     icon: "layers",
   },
   {

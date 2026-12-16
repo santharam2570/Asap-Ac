@@ -1,4 +1,6 @@
-import Link from "next/link";
+"use client";
+
+import { CourseBranchLink } from "@/components/branch/CourseBranchLink";
 import { categories } from "@/data/categories";
 import { Icon } from "@/components/ui/Icon";
 import type { Course } from "@/types/course";
@@ -13,7 +15,7 @@ export function CourseCard({ course }: { course: Course }) {
   const category = categories.find((c) => c.id === course.category);
 
   return (
-    <Link
+    <CourseBranchLink
       href={`/courses/${course.slug}`}
       className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-ink-100 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-2xl hover:shadow-brand-900/10"
     >
@@ -50,6 +52,6 @@ export function CourseCard({ course }: { course: Course }) {
           <Icon name="arrowRight" className="size-4 transition-transform duration-300 group-hover:-rotate-45" />
         </span>
       </div>
-    </Link>
+    </CourseBranchLink>
   );
 }

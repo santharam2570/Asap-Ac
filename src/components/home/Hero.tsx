@@ -1,5 +1,6 @@
 import Image from "next/image";
 import mark from "@/assets/brand/logo-mark.png";
+import { CourseButtonLink } from "@/components/branch/CourseBranchLink";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
@@ -78,10 +79,10 @@ export function Hero() {
           </p>
 
           <div className="mt-8 flex animate-fade-up flex-col gap-3 sm:flex-row" style={delay(480)}>
-            <ButtonLink href="/courses" size="lg">
+            <CourseButtonLink href="/courses" size="lg">
               Explore Courses
               <Icon name="arrowRight" className="size-5 transition-transform group-hover/btn:translate-x-1" />
-            </ButtonLink>
+            </CourseButtonLink>
             <ButtonLink href="/contact" size="lg" variant="outline">
               Book a Free Demo
             </ButtonLink>

@@ -51,20 +51,16 @@ export const branchMapEmbedUrl = (b: Branch) =>
 export const branchDirectionsUrl = (b: Branch) =>
   `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(b.plusCode)}`;
 
-const primary = branches[0];
-
 export const siteConfig = {
   name: "ASAP Academy",
   shortName: "ASAP",
   tagline: "As Study As Possible",
+  /** Common (no branch) description — prefer siteDescription(branchId) from @/lib/branch for SEO. */
   description:
-    "ASAP Academy offers industry-focused SAP training in Tiruchirappalli (Trichy) and Coimbatore: FICO, MM, SD, ABAP, S/4HANA, SuccessFactors, BTP and more. Learn from certified consultants with live projects and placement support.",
+    "ASAP Academy offers industry-focused SAP training: FICO, MM, SD, ABAP, S/4HANA, SuccessFactors, BTP and more. Learn from certified consultants with live projects and placement support.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://asapacademy.in",
   domain: "asapacademy.in",
   contact: {
-    phone: primary.phone,
-    phoneHref: primary.phoneHref,
-    whatsappHref: `https://wa.me/${primary.phoneHref.replace(/\D/g, "")}`,
     email: "info@asapacademy.in",
   },
   social: {

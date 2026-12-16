@@ -1,17 +1,20 @@
+"use client";
+
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { branches, mainNav, siteConfig } from "@/config/site";
+import { useBranch } from "@/components/branch/BranchProvider";
+import { CourseBranchLink } from "@/components/branch/CourseBranchLink";
 import { BranchCard } from "@/components/branches/BranchCard";
-import { categories } from "@/data/categories";
-import { courses } from "@/data/courses";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { Icon, type IconKey } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import { SocialIcon, type SocialName } from "@/components/ui/SocialIcon";
+import { mainNav, siteConfig } from "@/config/site";
+import { categories } from "@/data/categories";
+import { courses } from "@/data/courses";
 
 const popular = courses.filter((c) => c.featured).slice(0, 6);
-const { contact } = siteConfig;
 
 const socials: { name: SocialName; label: string; href: string }[] = [
   { name: "linkedin", label: "LinkedIn", href: siteConfig.social.linkedin },
@@ -22,6 +25,7 @@ const socials: { name: SocialName; label: string; href: string }[] = [
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const { branch, visibleBranches, contact, label, openBranchModal } = useBranch();
 
   return (
     <footer className="relative overflow-hidden bg-ink-950 text-ink-300">
@@ -32,24 +36,38 @@ export function Footer() {
         <div className="pt-16">
           <Reveal className="mb-6 flex items-end justify-between gap-4">
             <h2 className="font-display text-2xl font-extrabold text-white">
-              Visit our <span className="text-brand-400">branches</span>
+              {branch ? (
+                <>
+                  Visit our <span className="text-brand-400">{label}</span> branch
+                </>
+              ) : (
+                <>
+                  Get in <span className="text-brand-400">touch</span>
+                </>
+              )}
             </h2>
-            <Link
-              href="/contact#branches"
-              className="hidden text-sm font-semibold text-brand-300 transition-colors hover:text-white sm:block"
-            >
-              View on map →
-            </Link>
+            {branch && (
+              <Link
+                href="/contact#branches"
+                className="hidden text-sm font-semibold text-brand-300 transition-colors hover:text-white sm:block"
+              >
+                View on map →
+              </Link>
+            )}
           </Reveal>
-          <div className="grid gap-4 lg:grid-cols-[1fr_1fr_0.8fr]">
-            {branches.map((b, i) => (
+          <div
+            className={`grid gap-4 ${
+              visibleBranches.length > 0 ? "lg:grid-cols-[1fr_0.8fr]" : "lg:grid-cols-1 lg:max-w-md"
+            }`}
+          >
+            {visibleBranches.map((b, i) => (
               <Reveal key={b.id} delay={i * 120} className="h-full">
                 <BranchCard branch={b} tone="dark" />
               </Reveal>
             ))}
-            <Reveal delay={240} className="h-full">
+            <Reveal delay={visibleBranches.length * 120} className="h-full">
               <div className="flex h-full flex-col gap-4 rounded-3xl bg-brand-600 p-6 text-white sm:p-7">
-                <h3 className="font-display text-xl font-extrabold text-white">Get in touch</h3>
+                <h3 className="font-display text-xl font-extrabold text-white">Contact</h3>
                 <ContactRow icon="mail" label="Email" href={`mailto:${contact.email}`} value={contact.email} />
                 <ContactRow
                   icon="monitor"
@@ -57,9 +75,21 @@ export function Footer() {
                   href={`https://${siteConfig.domain}`}
                   value={siteConfig.domain}
                 />
-                {branches.map((b) => (
-                  <ContactRow key={b.id} icon="phone" label={b.name} href={b.phoneHref} value={b.phone} />
-                ))}
+                {branch && contact.phoneHref && contact.phone && (
+                  <ContactRow icon="phone" label={label ?? "Phone"} href={contact.phoneHref} value={contact.phone} />
+                )}
+                {!branch && (
+                  <p className="text-sm text-brand-100">
+                    <button
+                      type="button"
+                      onClick={openBranchModal}
+                      className="font-semibold underline-offset-2 hover:underline"
+                    >
+                      Select your branch
+                    </button>{" "}
+                    to see that centre&apos;s phone, address and map.
+                  </p>
+                )}
               </div>
             </Reveal>
           </div>
@@ -89,14 +119,16 @@ export function Footer() {
                 </a>
               ))}
             </div>
-            <a
-              href={contact.whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#25d366] px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
-            >
-              <Icon name="whatsapp" className="size-4" /> Chat on WhatsApp
-            </a>
+            {contact.whatsappHref && (
+              <a
+                href={contact.whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#25d366] px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+              >
+                <Icon name="whatsapp" className="size-4" /> Chat on WhatsApp
+              </a>
+            )}
           </Reveal>
 
           <FooterColumn title="Quick Links" className="lg:col-span-2" delay={100}>
@@ -176,13 +208,30 @@ function FooterColumn({
   );
 }
 
+function isCourseHref(href: string) {
+  return href === "/courses" || href.startsWith("/courses/") || href.startsWith("/courses?");
+}
+
 function FooterLink({ href, children }: { href: string; children: ReactNode }) {
+  const className = "group/link inline-flex items-center gap-2 transition-colors hover:text-white";
+  const inner = (
+    <>
+      <span className="h-px w-0 bg-brand-400 transition-all duration-300 group-hover/link:w-3" />
+      {children}
+    </>
+  );
+
   return (
     <li>
-      <Link href={href} className="group/link inline-flex items-center gap-2 transition-colors hover:text-white">
-        <span className="h-px w-0 bg-brand-400 transition-all duration-300 group-hover/link:w-3" />
-        {children}
-      </Link>
+      {isCourseHref(href) ? (
+        <CourseBranchLink href={href} className={className}>
+          {inner}
+        </CourseBranchLink>
+      ) : (
+        <Link href={href} className={className}>
+          {inner}
+        </Link>
+      )}
     </li>
   );
 }

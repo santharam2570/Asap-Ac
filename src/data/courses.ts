@@ -11,9 +11,9 @@ export const courses: Course[] = [
     durationWeeks: 4,
     hours: 40,
     summary:
-      "SAP S/4HANA fundamentals training in Coimbatore & Trichy — architecture, Fiori navigation, and end-to-end business processes for beginners.",
+      "SAP S/4HANA fundamentals training — architecture, Fiori navigation, and end-to-end business processes for beginners.",
     description:
-      "A foundation SAP S/4HANA course for freshers and career-switchers at ASAP Academy (Coimbatore & Trichy). You will learn what ERP is, how SAP S/4HANA is structured, how to navigate SAP GUI and Fiori, and how core business processes flow across finance, procurement, sales and production on live systems.",
+      "A foundation SAP S/4HANA course for freshers and career-switchers at ASAP Academy. You will learn what ERP is, how SAP S/4HANA is structured, how to navigate SAP GUI and Fiori, and how core business processes flow across finance, procurement, sales and production on live systems.",
     highlights: ["Hands-on S/4HANA system access", "Fiori Launchpad navigation", "End-to-end process walkthroughs", "Career roadmap guidance"],
     modules: [
       { title: "ERP & SAP Introduction", topics: ["What is ERP", "History of SAP: R/3 to S/4HANA", "SAP product portfolio", "On-premise vs. cloud editions"] },
@@ -52,14 +52,14 @@ export const courses: Course[] = [
   {
     slug: "sap-fico",
     code: "FIN-200",
-    tag: "Coimbatore & Trichy Batches",
+    tag: "Classroom & Online Batches",
     title: "SAP FICO (Finance & Controlling) Course",
     category: "finance",
     level: "Intermediate",
     durationWeeks: 10,
     hours: 90,
     summary:
-      "Master end-to-end General Ledger configuration, AP/AR, and product costing on live SAP systems. Flagship FICO training for commerce and finance graduates in Coimbatore & Trichy.",
+      "Master end-to-end General Ledger configuration, AP/AR, and product costing on live SAP systems. Flagship FICO training for commerce and finance graduates.",
     description:
       "Our flagship finance programme. Learn to configure and operate SAP Financial Accounting (GL, AP, AR, Asset Accounting) and Controlling (Cost Centre, Profit Centre, Internal Orders, Product Costing, CO-PA) with real business scenarios.",
     highlights: ["Complete FI & CO configuration", "Real-time end-to-end project", "Integration with MM & SD", "Interview & certification prep"],
@@ -136,7 +136,7 @@ export const courses: Course[] = [
     summary:
       "Configure logistics and Order-to-Cash workflows—sales orders, pricing, delivery, and billing—on live sandbox environments.",
     description:
-      "A complete SAP SD (Sales & Distribution) certification programme covering enterprise structure, customer master, sales document configuration, pricing procedures, shipping, billing, and integration with MM and FI. Classroom and online batches available at our Coimbatore and Trichy centres.",
+      "A complete SAP SD (Sales & Distribution) certification programme covering enterprise structure, customer master, sales document configuration, pricing procedures, shipping, billing, and integration with MM and FI. Classroom and online batches available.",
     highlights: ["Order-to-Cash end to end", "Pricing procedure configuration", "Copy controls & output", "Real-time scenarios"],
     modules: [
       { title: "SD Enterprise Structure", topics: ["Sales organisation", "Distribution channel & division", "Sales area", "Shipping point assignment"] },
@@ -271,7 +271,7 @@ export const courses: Course[] = [
     summary:
       "Implement Employee Central, Recruiting, and Performance management modules on cloud HR instances with certified industry mentors.",
     description:
-      "A complete SAP SuccessFactors (cloud HCM) programme focused on Employee Central and key talent modules, including provisioning, role-based permissions, business rules and integration. Ideal for HR professionals and consultants training at ASAP Academy in Trichy and Coimbatore.",
+      "A complete SAP SuccessFactors (cloud HCM) programme focused on Employee Central and key talent modules, including provisioning, role-based permissions, business rules and integration. Ideal for HR professionals and consultants training at ASAP Academy.",
     highlights: ["Employee Central configuration", "Recruiting & Onboarding", "Performance & Goals", "RBP and business rules"],
     modules: [
       { title: "Platform Fundamentals", topics: ["SuccessFactors architecture", "Provisioning & instance setup", "Role-based permissions", "Admin centre"] },

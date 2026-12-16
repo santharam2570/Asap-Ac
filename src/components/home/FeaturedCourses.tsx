@@ -1,6 +1,6 @@
+import { CourseButtonLink } from "@/components/branch/CourseBranchLink";
 import { CourseCard } from "@/components/courses/CourseCard";
 import { Reveal } from "@/components/motion/Reveal";
-import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -18,10 +18,10 @@ export function FeaturedCourses({ courses, total }: { courses: Course[]; total: 
             description="Our learners' top picks, designed around what employers are hiring for right now."
           />
           <Reveal variant="right">
-            <ButtonLink href="/courses" variant="outline">
+            <CourseButtonLink href="/courses" variant="outline">
               View all {total} courses
               <Icon name="arrowRight" className="size-4 transition-transform group-hover/btn:translate-x-1" />
-            </ButtonLink>
+            </CourseButtonLink>
           </Reveal>
         </div>
 

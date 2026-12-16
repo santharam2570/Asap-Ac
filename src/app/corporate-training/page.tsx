@@ -58,7 +58,7 @@ export default async function CorporateTrainingPage() {
             Tamil Nadu
           </>
         }
-        description="Empower your workforce with custom enterprise SAP training programs across Coimbatore, Trichy, Chennai, and South India. Delivered by 10-15+ years experienced implementation consultants with 100% live S/4HANA sandbox server instances, real-world project simulations, and flexible corporate delivery models (On-Premise, Virtual, or Hybrid)."
+        description="Empower your workforce with custom enterprise SAP training programs across Tamil Nadu and South India. Delivered by 10-15+ years experienced implementation consultants with 100% live S/4HANA sandbox server instances, real-world project simulations, and flexible corporate delivery models (On-Premise, Virtual, or Hybrid)."
       />
 
       <section className="py-20 sm:py-28">
