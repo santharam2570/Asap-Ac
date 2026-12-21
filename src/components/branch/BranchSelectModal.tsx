@@ -150,26 +150,29 @@ export function BranchSelectModal() {
         className="relative z-10 w-full max-w-2xl overflow-hidden rounded-[1.75rem] border border-ink-100 bg-white shadow-2xl shadow-ink-950/30 animate-zoom-in"
       >
         <div className="relative overflow-hidden bg-ink-950 px-6 py-7 text-center sm:px-8 sm:py-8">
-          <div className="bg-grid-dark absolute inset-0 opacity-60" aria-hidden />
+          <div className="bg-grid-dark pointer-events-none absolute inset-0 opacity-60" aria-hidden />
           <div
-            className="absolute top-1/2 left-1/2 size-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-600/30 blur-3xl"
+            className="pointer-events-none absolute top-1/2 left-1/2 size-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-600/30 blur-3xl"
             aria-hidden
           />
           <button
             type="button"
-            onClick={closeBranchModal}
-            className="absolute top-4 right-4 flex size-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+            onClick={(e) => {
+              e.stopPropagation();
+              closeBranchModal();
+            }}
+            className="absolute top-4 right-4 z-20 flex size-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
             aria-label="Close"
           >
             <Icon name="close" className="size-4" />
           </button>
-          <p className="relative text-xs font-bold tracking-[0.2em] text-brand-300 uppercase">
+          <p className="relative z-0 text-xs font-bold tracking-[0.2em] text-brand-300 uppercase">
             {isCourseFlow ? "Continue to course" : "Choose your centre"}
           </p>
-          <h2 id={titleId} className="relative mt-2 font-display text-2xl font-extrabold text-white sm:text-3xl">
+          <h2 id={titleId} className="relative z-0 mt-2 font-display text-2xl font-extrabold text-white sm:text-3xl">
             Select your <span className="text-brand-400">branch</span>
           </h2>
-          <p className="relative mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-300">
+          <p className="relative z-0 mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-300">
             {pendingCourse
               ? "Choose Coimbatore or Trichy to open this course with that branch's location, phone, WhatsApp, duration details and local contact information."
               : listingLabel

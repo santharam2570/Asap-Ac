@@ -57,7 +57,7 @@ export function Navbar() {
                 Select your branch
               </button>
             )}
-            {branch && contact.phoneHref && contact.phone && (
+            {contact.phoneHref && contact.phone && (
               <a href={contact.phoneHref} className="flex items-center gap-1.5 transition-colors hover:text-white">
                 <Icon name="phone" className="size-3.5" />
                 {contact.phone}

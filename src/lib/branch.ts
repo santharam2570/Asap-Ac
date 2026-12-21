@@ -42,9 +42,9 @@ export function whatsappHrefFor(branch: Branch): string {
 export function contactForBranch(id: SelectedBranchId) {
   if (!id) {
     return {
-      phone: null as string | null,
-      phoneHref: null as string | null,
-      whatsappHref: null as string | null,
+      phone: siteConfig.contact.phone as string | null,
+      phoneHref: siteConfig.contact.phoneHref as string | null,
+      whatsappHref: `https://wa.me/${siteConfig.contact.phoneHref.replace(/\D/g, "")}` as string | null,
       email: siteConfig.contact.email,
     };
   }

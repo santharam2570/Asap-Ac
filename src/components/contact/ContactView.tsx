@@ -25,8 +25,15 @@ export function ContactView({
   const { branch, visibleBranches, contact, label, openBranchModal } = useBranch();
 
   const channels: { icon: IconKey; label: string; value: string; href: string }[] = [
-    ...(branch && contact.phoneHref && contact.phone
-      ? [{ icon: "phone" as const, label: `Call ${label}`, value: contact.phone, href: contact.phoneHref }]
+    ...(contact.phoneHref && contact.phone
+      ? [
+          {
+            icon: "phone" as const,
+            label: branch ? `Call ${label}` : "Call us",
+            value: contact.phone,
+            href: contact.phoneHref,
+          },
+        ]
       : []),
     ...(contact.whatsappHref
       ? [{ icon: "whatsapp" as const, label: "WhatsApp", value: "Chat with a counsellor", href: contact.whatsappHref }]
@@ -46,7 +53,7 @@ export function ContactView({
         description={
           branch
             ? `Visit us in ${label}, or book a free demo class online. We usually respond within a few hours.`
-            : "Book a free demo class online or email us. Select your branch below for local phone, WhatsApp and address."
+            : "Book a free demo class online, call us, or email us. Select your branch below for local phone, WhatsApp and address."
         }
       />
 
@@ -59,7 +66,7 @@ export function ContactView({
                   <p className="font-display font-bold text-ink-950">Choose your branch</p>
                   <p className="mt-1 text-sm text-ink-600">
                     Select Coimbatore or Trichy to see that centre&apos;s phone number, WhatsApp and map. Until then,
-                    only shared contact options are shown.
+                    the shared contact number and other shared contact options are shown.
                   </p>
                   <button
                     type="button"

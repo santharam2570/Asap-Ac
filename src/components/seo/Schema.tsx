@@ -98,6 +98,7 @@ export function organizationGraph(branchId: SelectedBranchId = null) {
       url: `${siteUrl}/`,
       logo: absoluteUrl(mark.src),
       sameAs: Object.values(siteConfig.social),
+      telephone: schemaPhone(siteConfig.contact.phone),
       address: orgAddress,
     },
   ];

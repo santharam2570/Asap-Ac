@@ -62,6 +62,9 @@ export const siteConfig = {
   domain: "asapacademy.in",
   contact: {
     email: "info@asapacademy.in",
+    /** Shared number shown when no branch is selected. */
+    phone: "+91 7639 880 060",
+    phoneHref: "tel:+917639880060",
   },
   social: {
     linkedin: "https://www.linkedin.com/in/asapacademy",

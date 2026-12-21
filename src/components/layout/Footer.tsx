@@ -75,8 +75,13 @@ export function Footer() {
                   href={`https://${siteConfig.domain}`}
                   value={siteConfig.domain}
                 />
-                {branch && contact.phoneHref && contact.phone && (
-                  <ContactRow icon="phone" label={label ?? "Phone"} href={contact.phoneHref} value={contact.phone} />
+                {contact.phoneHref && contact.phone && (
+                  <ContactRow
+                    icon="phone"
+                    label={label ?? "Phone"}
+                    href={contact.phoneHref}
+                    value={contact.phone}
+                  />
                 )}
                 {!branch && (
                   <p className="text-sm text-brand-100">
@@ -87,7 +92,7 @@ export function Footer() {
                     >
                       Select your branch
                     </button>{" "}
-                    to see that centre&apos;s phone, address and map.
+                    to see that centre&apos;s address and map.
                   </p>
                 )}
               </div>

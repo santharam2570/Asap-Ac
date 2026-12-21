@@ -9,7 +9,7 @@ export const courses: Course[] = [
     category: "s4hana",
     level: "Beginner",
     durationWeeks: 4,
-    hours: 40,
+    hours: 25,
     summary:
       "SAP S/4HANA fundamentals training — architecture, Fiori navigation, and end-to-end business processes for beginners.",
     description:
@@ -32,7 +32,7 @@ export const courses: Course[] = [
     category: "s4hana",
     level: "Advanced",
     durationWeeks: 6,
-    hours: 50,
+    hours: 45,
     summary: "Plan and execute ECC to S/4HANA conversions using brownfield, greenfield and selective data transition approaches.",
     description:
       "Designed for experienced consultants who want to lead S/4HANA transformation projects. Covers readiness checks, custom code adaptation, SUM/DMO, Migration Cockpit and post-conversion activities.",
@@ -57,7 +57,7 @@ export const courses: Course[] = [
     category: "finance",
     level: "Intermediate",
     durationWeeks: 10,
-    hours: 90,
+    hours: 35,
     summary:
       "Master end-to-end General Ledger configuration, AP/AR, and product costing on live SAP systems. Flagship FICO training for commerce and finance graduates.",
     description:
@@ -82,7 +82,7 @@ export const courses: Course[] = [
     category: "finance",
     level: "Advanced",
     durationWeeks: 6,
-    hours: 55,
+    hours: 45,
     summary: "Upgrade your FICO skills to S/4HANA: Universal Journal, new Asset Accounting, Central Finance and Group Reporting basics.",
     description:
       "For FICO consultants moving to S/4HANA. Understand the simplified finance architecture, the Universal Journal (ACDOCA), new asset accounting, cash management, and how finance processes change in S/4HANA.",
@@ -107,7 +107,7 @@ export const courses: Course[] = [
     category: "logistics",
     level: "Intermediate",
     durationWeeks: 8,
-    hours: 75,
+    hours: 35,
     summary:
       "Configure end-to-end procurement and inventory workflows—purchase orders, goods movements, and invoice verification—on live SAP S/4HANA systems.",
     description:
@@ -132,7 +132,7 @@ export const courses: Course[] = [
     category: "logistics",
     level: "Intermediate",
     durationWeeks: 8,
-    hours: 75,
+    hours: 35,
     summary:
       "Configure logistics and Order-to-Cash workflows—sales orders, pricing, delivery, and billing—on live sandbox environments.",
     description:
@@ -156,7 +156,7 @@ export const courses: Course[] = [
     category: "logistics",
     level: "Intermediate",
     durationWeeks: 7,
-    hours: 65,
+    hours: 35,
     summary: "Plan and control manufacturing: BOMs, routings, MRP, production orders and capacity planning.",
     description:
       "Learn discrete and process manufacturing in SAP. Covers master data, demand management, MRP, production order execution, capacity planning and integration with MM, QM and CO.",
@@ -178,7 +178,7 @@ export const courses: Course[] = [
     category: "logistics",
     level: "Intermediate",
     durationWeeks: 5,
-    hours: 45,
+    hours: 35,
     summary: "Implement quality planning, inspection and control across procurement and production.",
     description:
       "Covers QM master data, inspection planning, inspection lots, results recording, usage decisions, quality notifications and certificates with integration to MM and PP.",
@@ -199,7 +199,7 @@ export const courses: Course[] = [
     category: "logistics",
     level: "Intermediate",
     durationWeeks: 5,
-    hours: 45,
+    hours: 35,
     summary: "Manage technical assets with preventive, corrective and predictive maintenance processes.",
     description:
       "Learn plant maintenance in SAP: technical objects, maintenance notifications and orders, preventive maintenance planning, and integration with MM, CO and HR.",
@@ -220,7 +220,7 @@ export const courses: Course[] = [
     category: "logistics",
     level: "Advanced",
     durationWeeks: 7,
-    hours: 60,
+    hours: 45,
     summary: "Design and run complex warehouse operations with embedded EWM in S/4HANA.",
     description:
       "Covers warehouse structure, inbound and outbound processes, putaway and picking strategies, wave management, RF framework, and integration with S/4HANA logistics.",
@@ -244,7 +244,7 @@ export const courses: Course[] = [
     category: "hr",
     level: "Intermediate",
     durationWeeks: 8,
-    hours: 70,
+    hours: 35,
     summary: "Configure organisational management, personnel administration, time management and payroll.",
     description:
       "Learn on-premise SAP HCM including OM, PA, time management, payroll (India), ESS/MSS concepts, and integration with finance and SuccessFactors.",
@@ -267,7 +267,7 @@ export const courses: Course[] = [
     category: "hr",
     level: "Intermediate",
     durationWeeks: 8,
-    hours: 70,
+    hours: 35,
     summary:
       "Implement Employee Central, Recruiting, and Performance management modules on cloud HR instances with certified industry mentors.",
     description:
@@ -294,7 +294,7 @@ export const courses: Course[] = [
     category: "technical",
     level: "Beginner",
     durationWeeks: 10,
-    hours: 90,
+    hours: 25,
     summary:
       "Build a technical SAP career with ABAP, CDS views, RAP, and enhancements for S/4HANA—geared toward growth across Tamil Nadu enterprise networks.",
     description:
@@ -319,7 +319,7 @@ export const courses: Course[] = [
     category: "technical",
     level: "Advanced",
     durationWeeks: 6,
-    hours: 55,
+    hours: 45,
     summary: "Modern ABAP for S/4HANA: CDS views, AMDP, OData and the ABAP RESTful Application Programming model.",
     description:
       "For ABAP developers upgrading to S/4HANA. Learn code pushdown, CDS views with annotations, AMDP, new ABAP syntax, OData services and building Fiori apps with RAP.",
@@ -341,7 +341,7 @@ export const courses: Course[] = [
     category: "technical",
     level: "Intermediate",
     durationWeeks: 6,
-    hours: 55,
+    hours: 35,
     summary: "Build modern, responsive SAP user experiences with SAPUI5, Fiori elements and the Fiori Launchpad.",
     description:
       "Learn UI development for SAP: SAPUI5 framework, MVC, data binding, OData consumption, Fiori elements, launchpad configuration and deployment.",
@@ -363,7 +363,7 @@ export const courses: Course[] = [
     category: "technical",
     level: "Intermediate",
     durationWeeks: 8,
-    hours: 70,
+    hours: 35,
     summary: "Install, configure, monitor and maintain SAP systems, including HANA database administration.",
     description:
       "A system administration programme covering SAP architecture, installation, client administration, transport management, user administration, background jobs, HANA DB administration and system monitoring.",
@@ -385,7 +385,7 @@ export const courses: Course[] = [
     category: "technical",
     level: "Intermediate",
     durationWeeks: 6,
-    hours: 50,
+    hours: 35,
     summary: "Secure SAP landscapes with role design, authorisations and GRC Access Control.",
     description:
       "Learn user and role administration, authorisation concepts, Fiori security, segregation of duties and SAP GRC Access Control for audit-ready SAP systems.",
@@ -409,7 +409,7 @@ export const courses: Course[] = [
     category: "cloud",
     level: "Intermediate",
     durationWeeks: 7,
-    hours: 60,
+    hours: 35,
     summary:
       "Learn cloud extensions, CAP framework, Integration Suite, and AI services to build modern enterprise solutions.",
     description:
@@ -433,7 +433,7 @@ export const courses: Course[] = [
     category: "cloud",
     level: "Advanced",
     durationWeeks: 6,
-    hours: 50,
+    hours: 45,
     summary: "Connect SAP and non-SAP systems using Cloud Integration, API Management and Event Mesh.",
     description:
       "Learn integration flows (iFlows), adapters, mappings, Groovy scripting, API management and event-driven integration on SAP Integration Suite, along with PI/PO migration concepts.",
@@ -455,7 +455,7 @@ export const courses: Course[] = [
     category: "cloud",
     level: "Intermediate",
     durationWeeks: 6,
-    hours: 50,
+    hours: 35,
     summary: "Digitise source-to-pay with Ariba Sourcing, Contracts, Buying and Supplier Management.",
     description:
       "Learn the SAP Ariba cloud procurement suite: strategic sourcing, contract management, guided buying, invoicing, supplier lifecycle and integration with S/4HANA.",
@@ -477,7 +477,7 @@ export const courses: Course[] = [
     category: "cloud",
     level: "Advanced",
     durationWeeks: 6,
-    hours: 50,
+    hours: 45,
     summary: "Run cloud-based demand, supply and S&OP planning with SAP IBP.",
     description:
       "Learn SAP IBP for supply chain: planning areas, key figures, Excel add-in, demand sensing, supply planning, S&OP and inventory optimisation.",
@@ -501,7 +501,7 @@ export const courses: Course[] = [
     category: "analytics",
     level: "Intermediate",
     durationWeeks: 7,
-    hours: 60,
+    hours: 35,
     summary: "Design enterprise data warehouses with BW/4HANA modeling, extraction and reporting.",
     description:
       "Learn SAP BW/4HANA modeling objects, data extraction from S/4HANA, transformations, process chains, BEx/BW queries and reporting with Analysis for Office.",
@@ -523,7 +523,7 @@ export const courses: Course[] = [
     category: "analytics",
     level: "Beginner",
     durationWeeks: 5,
-    hours: 45,
+    hours: 25,
     summary: "Create stories, dashboards, planning models and predictive insights in SAP Analytics Cloud.",
     description:
       "Learn SAP's cloud analytics solution for BI, planning and predictive analytics. Build data models, interactive stories, analytic applications and planning workflows.",
@@ -544,7 +544,7 @@ export const courses: Course[] = [
     category: "analytics",
     level: "Advanced",
     durationWeeks: 6,
-    hours: 50,
+    hours: 45,
     summary: "Model data natively on HANA and build a business data fabric with SAP Datasphere.",
     description:
       "Learn HANA calculation views, SQLScript, data provisioning, and SAP Datasphere spaces, views, data flows and analytic models for modern cloud data warehousing.",
